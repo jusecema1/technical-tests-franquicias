@@ -1,0 +1,14 @@
+{
+  "features": {
+    "ghcr.io/devcontainers-extra/features/springboot-sdkman:2": {
+      "version": "2.0.17",
+      "resolved": "ghcr.io/devcontainers-extra/features/springboot-sdkman@sha256:92a0dacade34ba965b913d957a76238fa49e85f364c36e681257d53a39d8f586",
+      "integrity": "sha256:92a0dacade34ba965b913d957a76238fa49e85f364c36e681257d53a39d8f586"
+    },
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "1.8.3",
+      "resolved": "ghcr.io/devcontainers/features/java@sha256:61a839211feda1e2a1f10646648a948e733e4d98d770f3a4b6698a3c5fc92abe",
+      "integrity": "sha256:61a839211feda1e2a1f10646648a948e733e4d98d770f3a4b6698a3c5fc92abe"
+    }
+  }
+}
