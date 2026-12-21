@@ -13,7 +13,7 @@ import com.jscm.ms.franquicia.infrastructure.output.jpa.repository.IFranquiciaRe
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class FranquiciaJpaAdapter implements IFranquiciaPersistencePort{
+public class FranquiciaJpaAdapter implements IFranquiciaPersistencePort {
 
     private final IFranquiciaRepository repository;
     private final IFranquiciaJpaMapper mapper;
@@ -32,12 +32,13 @@ public class FranquiciaJpaAdapter implements IFranquiciaPersistencePort{
 
     @Override
     public FranquiciaModel findById(UUID id) {
-       return mapper.toModel(repository.findById(id).orElse(null));
+        return mapper.toModel(repository.findById(id).orElse(null));
     }
 
     @Override
-    public void update(FranquiciaModel model) {
-        FranquiciaEntity entity = repository.findById(model.id()).orElseThrow(()->new RuntimeException("Franquicia no encontrada"));
+    public void update(UUID id, FranquiciaModel model) {
+        FranquiciaEntity entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Franquicia no encontrada"));
         entity.setNombre(model.nombre());
         entity.setUpdated_at(Instant.now());
         repository.save(entity);

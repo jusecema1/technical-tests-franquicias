@@ -1,5 +1,7 @@
 package com.jscm.ms.franquicia.application.mapper;
 
+import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
@@ -13,5 +15,6 @@ public interface ISucursalApplicationMapper {
     SucursalResponseDto toResponse(SucursalModel sucursal);
 
     SucursalModel toModel(SucursalRequestDto dto);
+    List<SucursalResponseDto> toResponse(List<SucursalModel> sucursales);
 
 }

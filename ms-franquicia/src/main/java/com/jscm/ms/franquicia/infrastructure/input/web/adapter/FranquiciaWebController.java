@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.jscm.ms.franquicia.application.dto.FranquiciaRequestDto;
+import com.jscm.ms.franquicia.application.dto.FranquiciaAddRequestDto;
+import com.jscm.ms.franquicia.application.dto.FranquiciaUpdRequestDto;
 import com.jscm.ms.franquicia.application.dto.FranquiciaResponseDto;
 import com.jscm.ms.franquicia.application.handler.IFranquiciaHandler;
 import com.jscm.ms.franquicia.application.mapper.IFranquiciaApplicationMapper;
@@ -41,7 +42,7 @@ public class FranquiciaWebController {
             @ApiResponse(responseCode = "409", description = "Already exists", content = @Content)
     })
     @PostMapping("")
-    public ResponseEntity<Void> addFranquicia(@Valid @RequestBody FranquiciaRequestDto request) {
+    public ResponseEntity<Void> addFranquicia(@Valid @RequestBody FranquiciaAddRequestDto request) {
         handler.addFranquicia(request);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
@@ -72,9 +73,9 @@ public class FranquiciaWebController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Updated", content = @Content)
     })
-    @PutMapping("")
-    public ResponseEntity<Void> updateFranquicia(@Valid @RequestBody FranquiciaRequestDto request) {
-        handler.updateFranquicia(request);
+    @PutMapping("/{id:.+}")
+    public ResponseEntity<Void> updateFranquicia(@PathVariable UUID id, @Valid @RequestBody FranquiciaUpdRequestDto request) {
+        handler.updateFranquicia(id, request);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
