@@ -13,6 +13,8 @@ public interface IProductoServicePort {
 
     ProductoModel getProductoById(UUID id);
 
-    void updateProducto(ProductoModel model);
+    void updateProducto(UUID id, ProductoModel model);
+
+    void deleteProducto(UUID id);
 
 }

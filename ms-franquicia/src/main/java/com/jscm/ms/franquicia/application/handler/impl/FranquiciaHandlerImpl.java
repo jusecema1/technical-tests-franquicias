@@ -3,7 +3,8 @@ package com.jscm.ms.franquicia.application.handler.impl;
 import java.util.List;
 import java.util.UUID;
 
-import com.jscm.ms.franquicia.application.dto.FranquiciaRequestDto;
+import com.jscm.ms.franquicia.application.dto.FranquiciaAddRequestDto;
+import com.jscm.ms.franquicia.application.dto.FranquiciaUpdRequestDto;
 import com.jscm.ms.franquicia.application.handler.IFranquiciaHandler;
 import com.jscm.ms.franquicia.application.mapper.IFranquiciaApplicationMapper;
 import com.jscm.ms.franquicia.domain.api.IFranquiciaServicePort;
@@ -18,7 +19,7 @@ public class FranquiciaHandlerImpl implements IFranquiciaHandler {
     private final IFranquiciaApplicationMapper mapper;
 
     @Override
-    public void addFranquicia(FranquiciaRequestDto request) {
+    public void addFranquicia(FranquiciaAddRequestDto request) {
         servicePort.saveFranquicia(mapper.toModel(request));
     }
 
@@ -33,8 +34,8 @@ public class FranquiciaHandlerImpl implements IFranquiciaHandler {
     }
 
     @Override
-    public void updateFranquicia(FranquiciaRequestDto request) {
-        servicePort.updateFranquicia(mapper.toModel(request));
+    public void updateFranquicia(UUID id, FranquiciaUpdRequestDto request) {
+        servicePort.updateFranquicia(id, mapper.toModel(request));
     }
 
 }

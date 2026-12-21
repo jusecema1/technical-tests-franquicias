@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.jscm.ms.franquicia.application.dto.FranquiciaResponseDto;
 import com.jscm.ms.franquicia.application.dto.SucursalRequestDto;
 import com.jscm.ms.franquicia.application.dto.SucursalResponseDto;
 import com.jscm.ms.franquicia.application.handler.ISucursalHandler;
@@ -49,7 +48,7 @@ public class SucursalWebController {
 
     @Operation(summary = "Get all")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "All returned", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = FranquiciaResponseDto.class)))),
+            @ApiResponse(responseCode = "200", description = "All returned", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = SucursalResponseDto.class)))),
             @ApiResponse(responseCode = "404", description = "No data found", content = @Content)
     })
     @GetMapping("")
@@ -60,7 +59,7 @@ public class SucursalWebController {
 
     @Operation(summary = "Get by id")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "returned", content = @Content(mediaType = "application/json", schema = @Schema(implementation = FranquiciaResponseDto.class))),
+            @ApiResponse(responseCode = "200", description = "returned", content = @Content(mediaType = "application/json", schema = @Schema(implementation = SucursalResponseDto.class))),
             @ApiResponse(responseCode = "204", description = "No data found", content = @Content)
     })
     @GetMapping("/{id:.+}")

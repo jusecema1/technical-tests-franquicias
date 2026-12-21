@@ -29,7 +29,12 @@ public class ProductoUseCase implements IProductoServicePort {
     }
 
     @Override
-    public void updateProducto(ProductoModel model) {
-        persistencePort.update(model);
+    public void updateProducto(UUID id, ProductoModel model) {
+        persistencePort.update(id, model);
+    }
+
+    @Override
+    public void deleteProducto(UUID id) {
+        persistencePort.delete(id);
     }
 }

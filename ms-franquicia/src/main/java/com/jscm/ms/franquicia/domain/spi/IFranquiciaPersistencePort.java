@@ -12,5 +12,5 @@ public interface IFranquiciaPersistencePort {
 
     FranquiciaModel findById(UUID id);
 
-    void update(FranquiciaModel model);
+    void update(UUID id, FranquiciaModel model);
 }

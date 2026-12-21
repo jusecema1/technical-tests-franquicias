@@ -3,7 +3,8 @@ package com.jscm.ms.franquicia.application.handler.impl;
 import java.util.List;
 import java.util.UUID;
 
-import com.jscm.ms.franquicia.application.dto.ProductoRequestDto;
+import com.jscm.ms.franquicia.application.dto.ProductoAddRequestDto;
+import com.jscm.ms.franquicia.application.dto.ProductoUpdRequestDto;
 import com.jscm.ms.franquicia.application.handler.IProductoHandler;
 import com.jscm.ms.franquicia.application.mapper.IProductoApplicationMapper;
 import com.jscm.ms.franquicia.domain.api.IProductoServicePort;
@@ -18,7 +19,7 @@ public class ProductoHandlerImpl implements IProductoHandler {
     private final IProductoApplicationMapper mapper;
 
     @Override
-    public void addProducto(ProductoRequestDto request) {
+    public void addProducto(ProductoAddRequestDto request) {
         servicePort.saveProducto(mapper.toModel(request));
     }
 
@@ -33,8 +34,13 @@ public class ProductoHandlerImpl implements IProductoHandler {
     }
 
     @Override
-    public void updateProducto(ProductoRequestDto request) {
-        servicePort.updateProducto(mapper.toModel(request));
+    public void updateProducto(UUID id, ProductoUpdRequestDto request) {
+        servicePort.updateProducto(id, mapper.toModel(request));
+    }
+
+    @Override
+    public void deleteProducto(UUID id) {
+        servicePort.deleteProducto(id);
     }
 
 }

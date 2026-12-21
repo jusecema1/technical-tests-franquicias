@@ -30,7 +30,7 @@ public class FranquiciaUseCase implements IFranquiciaServicePort {
     }
 
     @Override
-    public void updateFranquicia(FranquiciaModel model) {
-        persistencePort.update(model);
+    public void updateFranquicia(UUID id, FranquiciaModel model) {
+        persistencePort.update(id, model);
     }
 }

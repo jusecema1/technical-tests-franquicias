@@ -12,5 +12,5 @@ public interface IFranquiciaServicePort {
 
     FranquiciaModel getFranquiciaById(UUID id);
 
-    void updateFranquicia(FranquiciaModel model);
+    void updateFranquicia(UUID id, FranquiciaModel model);
 }

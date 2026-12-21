@@ -13,6 +13,8 @@ public interface IProductoPersistencePort {
 
     ProductoModel findById(UUID id);
 
-    void update(ProductoModel model);
+    void update(UUID id, ProductoModel model);
+
+    void delete(UUID id);
 
 }

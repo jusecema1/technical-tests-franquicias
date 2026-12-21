@@ -36,12 +36,20 @@ public class ProductoJpaAdapter implements IProductoPersistencePort {
     }
 
     @Override
-    public void update(ProductoModel model) {
-        ProductoEntity entity = repository.findById(model.id())
+    public void update(UUID id, ProductoModel model) {
+        ProductoEntity entity = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Producto no encontrada"));
         entity.setUpdated_at(Instant.now());
-        entity.setNombre(model.nombre());
+        if (model.nombre() != null)
+            entity.setNombre(model.nombre());
+        if (model.cantidad() != null)
+            entity.setCantidad(model.cantidad());
         repository.save(entity);
+    }
+
+    @Override
+    public void delete(UUID id) {
+        repository.deleteById(id);
     }
 
 }

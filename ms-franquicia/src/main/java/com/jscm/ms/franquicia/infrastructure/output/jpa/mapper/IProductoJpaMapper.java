@@ -19,6 +19,7 @@ public interface IProductoJpaMapper {
     @Mapping(target = "sucursal", source = "sucursalId")
     ProductoEntity toEntity(ProductoModel model);
 
+    @Mapping(target = "sucursalId", source = "sucursal")
     ProductoModel toModel(ProductoEntity entity);
 
     default SucursalEntity toSucursal(UUID id){
@@ -27,6 +28,10 @@ public interface IProductoJpaMapper {
         SucursalEntity entity =  new SucursalEntity();
         entity.setId(id);
         return entity;
+    }
+
+    default UUID toSucursald(SucursalEntity entity){
+        return entity.getId();
     }
 
 }
