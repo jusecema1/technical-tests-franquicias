@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: fanquicia
+
+  datasource:
+    url: jdbc:mysql://172.18.0.3:3306/appdb
+    username: root
+    password: 1234
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+appDescription: "MS Franquicia"
+appVersion: "1.0.0"
