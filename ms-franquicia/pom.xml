@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.jscm.ms</groupId>
-	<artifactId>fanquicia</artifactId>
+	<artifactId>franquicia</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>fanquicia</name>
+	<name>franquicia</name>
 	<description/>
 	<url/>
 	<licenses>

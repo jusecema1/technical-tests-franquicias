@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-FranquiciaApplication<com.jscm.ms-franquicia>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.jscm.ms.franquicia.FranquiciaApplication",
+            "projectName": "com.jscm.ms-franquicia",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
