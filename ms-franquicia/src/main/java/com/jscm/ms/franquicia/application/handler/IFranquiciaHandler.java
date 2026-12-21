@@ -6,8 +6,6 @@ import java.util.UUID;
 import com.jscm.ms.franquicia.application.dto.FranquiciaRequestDto;
 import com.jscm.ms.franquicia.domain.model.FranquiciaModel;
 
-import jakarta.validation.Valid;
-
 public interface IFranquiciaHandler {
     void addFranquicia(FranquiciaRequestDto request);
 

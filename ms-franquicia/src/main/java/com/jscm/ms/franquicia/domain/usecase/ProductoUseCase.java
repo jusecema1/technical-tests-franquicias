@@ -1,0 +1,35 @@
+package com.jscm.ms.franquicia.domain.usecase;
+
+import java.util.List;
+import java.util.UUID;
+
+import com.jscm.ms.franquicia.domain.api.IProductoServicePort;
+import com.jscm.ms.franquicia.domain.model.ProductoModel;
+import com.jscm.ms.franquicia.domain.spi.IProductoPersistencePort;
+
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+public class ProductoUseCase implements IProductoServicePort {
+    private final IProductoPersistencePort persistencePort;
+
+    @Override
+    public void saveProducto(ProductoModel model) {
+        persistencePort.save(model);
+    }
+
+    @Override
+    public List<ProductoModel> getProductos() {
+        return persistencePort.findAll();
+    }
+
+    @Override
+    public ProductoModel getProductoById(UUID id) {
+        return persistencePort.findById(id);
+    }
+
+    @Override
+    public void updateProducto(ProductoModel model) {
+        persistencePort.update(model);
+    }
+}

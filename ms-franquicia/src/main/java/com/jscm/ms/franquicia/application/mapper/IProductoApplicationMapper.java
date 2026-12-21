@@ -1,0 +1,20 @@
+package com.jscm.ms.franquicia.application.mapper;
+
+import java.util.List;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.ReportingPolicy;
+
+import com.jscm.ms.franquicia.application.dto.ProductoRequestDto;
+import com.jscm.ms.franquicia.application.dto.ProductoResponseDto;
+import com.jscm.ms.franquicia.domain.model.ProductoModel;
+
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, unmappedSourcePolicy = ReportingPolicy.IGNORE)
+public interface IProductoApplicationMapper {
+
+    List<ProductoResponseDto> toResponse(List<ProductoModel> modelList);
+
+    ProductoResponseDto toResponse(ProductoModel productos);
+
+    ProductoModel toModel(ProductoRequestDto request);
+}
