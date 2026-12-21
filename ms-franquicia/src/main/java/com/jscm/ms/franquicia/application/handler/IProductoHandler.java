@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import com.jscm.ms.franquicia.application.dto.ProductoAddRequestDto;
 import com.jscm.ms.franquicia.application.dto.ProductoUpdRequestDto;
+import com.jscm.ms.franquicia.domain.model.ProductoMayorStockModel;
 import com.jscm.ms.franquicia.domain.model.ProductoModel;
 
 public interface IProductoHandler {
@@ -12,6 +13,8 @@ public interface IProductoHandler {
     void addProducto(ProductoAddRequestDto request);
 
     List<ProductoModel> getProductos();
+
+    List<ProductoMayorStockModel> getMayorStockByFranquicia(UUID franquiciaId);
 
     ProductoModel getProductoById(UUID id);
 

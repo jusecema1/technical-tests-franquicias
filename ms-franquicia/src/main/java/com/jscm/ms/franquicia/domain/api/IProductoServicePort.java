@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import com.jscm.ms.franquicia.domain.model.ProductoModel;
+import com.jscm.ms.franquicia.domain.model.ProductoMayorStockModel;
 
 public interface IProductoServicePort {
 
@@ -16,5 +17,7 @@ public interface IProductoServicePort {
     void updateProducto(UUID id, ProductoModel model);
 
     void deleteProducto(UUID id);
+
+    List<ProductoMayorStockModel> getMayorStockByFranquicia(UUID franquiciaId);
 
 }

@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+import com.jscm.ms.franquicia.domain.model.ProductoMayorStockModel;
 import com.jscm.ms.franquicia.domain.model.ProductoModel;
 import com.jscm.ms.franquicia.domain.spi.IProductoPersistencePort;
 import com.jscm.ms.franquicia.infrastructure.output.jpa.entity.ProductoEntity;
@@ -28,6 +29,18 @@ public class ProductoJpaAdapter implements IProductoPersistencePort {
     @Override
     public List<ProductoModel> findAll() {
         return mapper.toModelList(repository.findAll());
+    }
+
+    @Override
+    public List<ProductoMayorStockModel> findMayorStockByFranquiciaId(UUID franquiciaId) {
+        return repository.findMayorStockByFranquiciaId(franquiciaId).stream()
+                .map(product -> new ProductoMayorStockModel(
+                        product.getId(),
+                        product.getSucursalId(),
+                        product.getSucursalNombre(),
+                        product.getNombre(),
+                        product.getCantidad()))
+                .toList();
     }
 
     @Override
