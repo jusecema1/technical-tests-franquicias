@@ -16,8 +16,11 @@ import org.springframework.web.bind.annotation.RestController;
 import com.jscm.ms.franquicia.application.dto.FranquiciaAddRequestDto;
 import com.jscm.ms.franquicia.application.dto.FranquiciaUpdRequestDto;
 import com.jscm.ms.franquicia.application.dto.FranquiciaResponseDto;
+import com.jscm.ms.franquicia.application.dto.ProductoMayorStockResponseDto;
 import com.jscm.ms.franquicia.application.handler.IFranquiciaHandler;
+import com.jscm.ms.franquicia.application.handler.IProductoHandler;
 import com.jscm.ms.franquicia.application.mapper.IFranquiciaApplicationMapper;
+import com.jscm.ms.franquicia.application.mapper.IProductoApplicationMapper;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -35,6 +38,8 @@ public class FranquiciaWebController {
 
     private final IFranquiciaHandler handler;
     private final IFranquiciaApplicationMapper mapper;
+    private final IProductoHandler productoHandler;
+    private final IProductoApplicationMapper productoMapper;
 
     @Operation(summary = "Add a new")
     @ApiResponses(value = {
@@ -77,6 +82,17 @@ public class FranquiciaWebController {
     public ResponseEntity<Void> updateFranquicia(@PathVariable UUID id, @Valid @RequestBody FranquiciaUpdRequestDto request) {
         handler.updateFranquicia(id, request);
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @Operation(summary = "Muestra los productos con más stock por sucursal de la franquicia")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Products returned", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ProductoMayorStockResponseDto.class))))
+    })
+    @GetMapping("/{id:.+}/productos/mayor-stock")
+    public ResponseEntity<List<ProductoMayorStockResponseDto>> getMayorStockBySucursal(@PathVariable UUID id) {
+        List<ProductoMayorStockResponseDto> response = productoMapper.toMayorStockResponse(
+                productoHandler.getMayorStockByFranquicia(id));
+        return ResponseEntity.ok(response);
     }
 
 }

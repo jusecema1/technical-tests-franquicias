@@ -13,9 +13,11 @@ import com.jscm.ms.franquicia.infrastructure.output.jpa.entity.SucursalEntity;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, unmappedSourcePolicy = ReportingPolicy.IGNORE)
 public interface ISucursalJpaMapper {
+
     @Mapping(target = "franquicia", source = "franquiciaId")
     SucursalEntity toEntity(SucursalModel model);
 
+    @Mapping(target = "franquiciaId", source = "franquicia")
     SucursalModel toModel(SucursalEntity entity);
 
     List<SucursalModel> toModelList(List<SucursalEntity> entities);
@@ -26,6 +28,10 @@ public interface ISucursalJpaMapper {
         FranquiciaEntity entity =  new FranquiciaEntity();
         entity.setId(id);
         return entity;
+    }
+    default UUID toFranquiciaId(FranquiciaEntity entity){
+        if(entity == null) return null;
+        return entity.getId();
     }
 
 }

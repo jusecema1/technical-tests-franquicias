@@ -8,6 +8,7 @@ import com.jscm.ms.franquicia.application.dto.ProductoUpdRequestDto;
 import com.jscm.ms.franquicia.application.handler.IProductoHandler;
 import com.jscm.ms.franquicia.application.mapper.IProductoApplicationMapper;
 import com.jscm.ms.franquicia.domain.api.IProductoServicePort;
+import com.jscm.ms.franquicia.domain.model.ProductoMayorStockModel;
 import com.jscm.ms.franquicia.domain.model.ProductoModel;
 
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,11 @@ public class ProductoHandlerImpl implements IProductoHandler {
     @Override
     public List<ProductoModel> getProductos() {
         return servicePort.getProductos();
+    }
+
+    @Override
+    public List<ProductoMayorStockModel> getMayorStockByFranquicia(UUID franquiciaId) {
+        return servicePort.getMayorStockByFranquicia(franquiciaId);
     }
 
     @Override

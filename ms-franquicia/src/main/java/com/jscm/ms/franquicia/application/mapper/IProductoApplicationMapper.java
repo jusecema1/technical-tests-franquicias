@@ -6,8 +6,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
 import com.jscm.ms.franquicia.application.dto.ProductoAddRequestDto;
+import com.jscm.ms.franquicia.application.dto.ProductoMayorStockResponseDto;
 import com.jscm.ms.franquicia.application.dto.ProductoResponseDto;
 import com.jscm.ms.franquicia.application.dto.ProductoUpdRequestDto;
+import com.jscm.ms.franquicia.domain.model.ProductoMayorStockModel;
 import com.jscm.ms.franquicia.domain.model.ProductoModel;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, unmappedSourcePolicy = ReportingPolicy.IGNORE)
@@ -18,5 +20,8 @@ public interface IProductoApplicationMapper {
     ProductoResponseDto toResponse(ProductoModel productos);
 
     ProductoModel toModel(ProductoAddRequestDto request);
+
     ProductoModel toModel(ProductoUpdRequestDto request);
+
+    List<ProductoMayorStockResponseDto> toMayorStockResponse(List<ProductoMayorStockModel> products);
 }

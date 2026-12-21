@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import com.jscm.ms.franquicia.domain.api.IProductoServicePort;
 import com.jscm.ms.franquicia.domain.model.ProductoModel;
+import com.jscm.ms.franquicia.domain.model.ProductoMayorStockModel;
 import com.jscm.ms.franquicia.domain.spi.IProductoPersistencePort;
 
 import lombok.RequiredArgsConstructor;
@@ -36,5 +37,10 @@ public class ProductoUseCase implements IProductoServicePort {
     @Override
     public void deleteProducto(UUID id) {
         persistencePort.delete(id);
+    }
+
+    @Override
+    public List<ProductoMayorStockModel> getMayorStockByFranquicia(UUID franquiciaId) {
+        return persistencePort.findMayorStockByFranquiciaId(franquiciaId);
     }
 }
